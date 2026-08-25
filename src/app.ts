@@ -1,6 +1,7 @@
 import express from "express";
 import mongoose from "mongoose";
 import http from "http";
+import path from "path";
 import { routes } from "./route";
 
 const bodyParser = require("body-parser");
@@ -16,7 +17,10 @@ app.use(  cors({ origin: "*"})); // allows requests from any origin, NEED TO BE 
 
 
 app.use((req, res, next) => {
-  res.setHeader("Content-Type", "application/json");
+  // Root status page is HTML; keep JSON only for API routes
+  if (req.path !== "/") {
+    res.setHeader("Content-Type", "application/json");
+  }
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader(
     "Access-Control-Allow-Headers",
@@ -28,7 +32,12 @@ app.use((req, res, next) => {
   );
   next();
 });
-const port = 3000;
+
+app.get("/", (_req, res) => {
+  res.type("html").sendFile(path.join(__dirname, "..", "public", "index.html"));
+});
+
+const port = process.env.PORT || 3000;
 export const TOKEN_KEY = "11223344";
 routes(app);
 

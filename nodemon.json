@@ -1,0 +1,7 @@
+{
+  "watch": ["src", "public"],
+  "ext": "ts,js,json,html",
+  "ignore": ["node_modules", "dist"],
+  "exec": "ts-node ./src/app.ts",
+  "delay": 500
+}

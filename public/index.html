@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Genius Backend — Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0c1219;
+      --bg-mid: #121c28;
+      --ink: #e8eef6;
+      --muted: #8b9bb0;
+      --accent: #2dd4a8;
+      --accent-soft: rgba(45, 212, 168, 0.15);
+      --line: rgba(232, 238, 246, 0.08);
+      --card: rgba(18, 28, 40, 0.72);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(45, 212, 168, 0.12), transparent 55%),
+        radial-gradient(900px 500px at 90% 110%, rgba(56, 120, 200, 0.18), transparent 50%),
+        linear-gradient(160deg, var(--bg-deep), var(--bg-mid) 45%, #0a1018);
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.25rem;
+      overflow-x: hidden;
+    }
+
+    .glow {
+      position: fixed;
+      width: 40vw;
+      height: 40vw;
+      max-width: 480px;
+      max-height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 212, 168, 0.2), transparent 70%);
+      filter: blur(40px);
+      animation: drift 12s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-a { top: 8%; left: 12%; }
+    .glow-b {
+      bottom: 5%;
+      right: 8%;
+      background: radial-gradient(circle, rgba(80, 140, 220, 0.18), transparent 70%);
+      animation-delay: -4s;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(24px, -18px) scale(1.08); }
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(520px, 100%);
+      text-align: center;
+      animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 2.75rem 2rem 2.25rem;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    .mark {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.5rem;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #1a2a3a, #0f1822);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      position: relative;
+      animation: pop 0.7s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .mark svg { width: 34px; height: 34px; }
+
+    .pulse-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 24px;
+      border: 1px solid rgba(45, 212, 168, 0.45);
+      animation: ring 2.4s ease-out infinite;
+    }
+
+    @keyframes ring {
+      0% { opacity: 0.7; transform: scale(0.92); }
+      100% { opacity: 0; transform: scale(1.18); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(45, 212, 168, 0.25);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      margin-bottom: 1.25rem;
+      animation: rise 0.8s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(45, 212, 168, 0.55);
+      animation: beat 1.8s ease-out infinite;
+    }
+
+    @keyframes beat {
+      0% { box-shadow: 0 0 0 0 rgba(45, 212, 168, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(45, 212, 168, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(45, 212, 168, 0); }
+    }
+
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 2.65rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .lede {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.55;
+      max-width: 34ch;
+      margin: 0 auto 1.75rem;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .meta-item {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0.9rem 0.75rem;
+      background: rgba(255, 255, 255, 0.02);
+      animation: rise 0.85s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .meta-item:nth-child(2) { animation-delay: 0.45s; }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      animation: rise 0.9s 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    footer span { color: var(--ink); opacity: 0.75; }
+  </style>
+</head>
+<body>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <main class="shell">
+    <div class="card">
+      <div class="mark" aria-hidden="true">
+        <span class="pulse-ring"></span>
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 17V7a2 2 0 0 1 2-2h3.2a2 2 0 0 1 1.6.8L12 8h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke="#2dd4a8" stroke-width="1.6"/>
+          <path d="M8 14h8M8 11h5" stroke="#8b9bb0" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="eyebrow">
+        <span class="dot" aria-hidden="true"></span>
+        Live · Operational
+      </div>
+
+      <h1>Staff Genius <em>Backend</em> is running</h1>
+      <p class="lede">
+        The API server is online and ready to serve the Staff Genius application.
+      </p>
+
+      <div class="meta">
+        <div class="meta-item">
+          <span class="meta-label">Service</span>
+          <span class="meta-value">Express API</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Status</span>
+          <span class="meta-value" style="color: var(--accent)">Healthy</span>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span>Staff Genius</span> · Staffing &amp; scheduling platform
+    </footer>
+  </main>
+</body>
+</html>
