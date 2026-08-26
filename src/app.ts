@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 import express from "express";
 import mongoose from "mongoose";
 import http from "http";
@@ -38,18 +40,15 @@ app.get("/", (_req, res) => {
 });
 
 const port = process.env.PORT || 3000;
-export const TOKEN_KEY = "11223344";
+export const TOKEN_KEY = process.env.TOKEN_KEY;
 routes(app);
 
-// mongodb+srv fails on this machine (Node querySrv ECONNREFUSED); use standard URI instead
-const url =
-  "mongodb://mubshirnaseer24:4nSB5iwaj21UUEsO@igt-shard-00-00.22lcp.mongodb.net:27017,igt-shard-00-01.22lcp.mongodb.net:27017,igt-shard-00-02.22lcp.mongodb.net:27017/?ssl=true&replicaSet=atlas-pga6pt-shard-0&authSource=admin&retryWrites=true&w=majority";
-
+const url = process.env.MONGODB_URI as string;
 
 mongoose
   .connect(url)
   .then(() => {
-    console.log("Connected to database!", url);
+    console.log("Connected to database!");
   })
   .catch((error) => {
     console.log("Connection failed!:", error);

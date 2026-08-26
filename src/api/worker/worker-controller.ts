@@ -355,12 +355,12 @@ export const updateWorkerById = async function (req, res) {
 //   });
 
 const transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 587,
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT) || 587,
     secure: false,  // true for port 465, false for other ports
     auth: {
-      user: "staffgenius5@gmail.com",
-      pass: "kqhf ndhd fccc ytdw",
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASS,
     },
   });
 
@@ -381,7 +381,7 @@ export const sendMail = async function (req, res) {
         const email = req.body;
         console.log('email: ', email);
         const mail = await transporter.sendMail({
-            from: '"IGT Staffing" <noreply@staffgenius.com>',
+            from: process.env.EMAIL_FROM,
             to: `${email.email}`,
             subject: "Invitation to join Staff Genius App.",
             text: "Joining Invitation",
@@ -474,7 +474,7 @@ export const sendMail = async function (req, res) {
                   </tr>
                   <tr>
                     <td>
-                      <a href="http://localhost:4200/signup?email=${email.email}" title="Activate Your Account" data-saferedirecturl="http://localhost:4200/signup?email=${email.email}" style="background-color:#f05050;font-size:16px;line-height:20px;color:white;text-align:center;text-decoration:none;display:inline-block;border-radius:4px;padding:0 32px" target="_blank" >
+                      <a href="${process.env.FRONTEND_URL}/signup?email=${email.email}" title="Activate Your Account" data-saferedirecturl="${process.env.FRONTEND_URL}/signup?email=${email.email}" style="background-color:#f05050;font-size:16px;line-height:20px;color:white;text-align:center;text-decoration:none;display:inline-block;border-radius:4px;padding:0 32px" target="_blank" >
                         <span style="display:block;font-size:1px;line-height:1px;height:16px">&nbsp;</span>
                         &nbsp;&nbsp; Activate Your Account &nbsp;&nbsp;
                         <span style="display:block;font-size:1px;line-height:1px;height:16px">&nbsp;</span>
@@ -490,7 +490,7 @@ export const sendMail = async function (req, res) {
                         Or paste this link into your web browser:
                         <br>
                         <span style="max-width:398px;word-wrap:break-word;display:block">
-                          <a href="hhttp://localhost:4200/signup?email=${email.email}" target="_blank" data-saferedirecturl="http://localhost:4200/signup?email=${email.email}">https://app.staffgenius.com/<wbr>signup</a>
+                          <a href="${process.env.FRONTEND_URL}/signup?email=${email.email}" target="_blank" data-saferedirecturl="${process.env.FRONTEND_URL}/signup?email=${email.email}">${process.env.FRONTEND_URL}/<wbr>signup</a>
                         </span>
                       </div>
                     </td>
